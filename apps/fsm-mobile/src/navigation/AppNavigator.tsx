@@ -3,6 +3,7 @@ import {ActivityIndicator, View} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {useAuth, useAuthStore} from '@fs-management/auth';
 import {getPreBookApiClient} from '@fs-management/prebook';
+import {getBookingApiClient} from '@fs-management/booking';
 import AuthNavigator from './AuthNavigator';
 import MainNavigator from './MainNavigator';
 import {authStorageService} from '../storage';
@@ -17,12 +18,13 @@ const AppNavigator = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sinkronkan token auth ke prebook API client (bearer mode).
+  // Sinkronkan token auth ke API clients (bearer mode).
   // Cookie mode (web): setToken no-op, cookie backend yang handle.
   useEffect(() => {
     const syncToken = async () => {
       const token = isAuthenticated ? await authStorageService.getAccessToken() : null;
       getPreBookApiClient().setToken(token);
+      getBookingApiClient().setToken(token);
     };
     void syncToken();
   }, [isAuthenticated]);

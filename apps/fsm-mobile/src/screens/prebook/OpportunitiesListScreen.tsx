@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAuthStore } from '@fs-management/auth';
 import { useCreatePreBook, usePreBookList, type PreBookOpportunity, type PreBookStatusFilter } from '@fs-management/prebook';
@@ -27,6 +28,7 @@ const FILTERS: { value: PreBookStatusFilter; label: string }[] = [
 
 const OpportunitiesListScreen = () => {
   const navigation = useNavigation<NativeStackNavigationProp<MainStackParamList>>();
+  const insets = useSafeAreaInsets();
   const user = useAuthStore((s) => s.user);
   const { items, total, statusFilter, isLoading, error, refresh, setStatusFilter } = usePreBookList();
   const { createPreBook, isLoading: isCreating } = useCreatePreBook();
@@ -63,7 +65,7 @@ const OpportunitiesListScreen = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: insets.top + spacing.lg }]}>
         <View style={styles.headerTop}>
           <View>
             <Text style={styles.headerTitle}>Opportunities</Text>
@@ -136,7 +138,6 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.primary,
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.xl,
     paddingBottom: spacing.lg,
   },
   headerTop: {

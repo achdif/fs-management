@@ -52,5 +52,8 @@ pub async fn create_surreal_connection(config: &AppConfig) -> Result<DbConnectio
     // Flow 1 — Pre-Book & Follow-up schema
     crate::db::migrations::run_flow1_migration(&db).await?;
 
+    // Flow 2 — Booking & Operational Planning schema
+    crate::db::migrations::run_flow2_migration(&db).await?;
+
     Ok(db)
 }

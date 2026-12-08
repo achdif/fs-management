@@ -1,10 +1,11 @@
-import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, {useState} from 'react';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 import { useAuthStore } from '@fs-management/auth';
 import { usePreBookDetail } from '@fs-management/prebook';
+import { useConvertPreBook } from '@fs-management/booking';
 import { colors, radius, spacing, fontSize } from '../../theme/tokens';
 import TopBar from '../../components/ui/TopBar';
 import Button from '../../components/ui/Button';
@@ -14,14 +15,25 @@ import StatusChip from '../../components/ui/StatusChip';
 import { formatDateTime, formatEstimatedBooking } from '../../utils/format';
 import type { MainStackParamList } from '../../navigation/MainNavigator';
 
-// STUB — backend convert endpoint belum ada (Flow 2).
-// UI lengkap, tombol Convert disabled sampai backend siap.
 const ConvertToBookingScreen = () => {
   const navigation = useNavigation<NativeStackNavigationProp<MainStackParamList>>();
   const route = useRoute<RouteProp<MainStackParamList, 'ConvertToBooking'>>();
   const { preBookId } = route.params;
   const user = useAuthStore((s) => s.user);
   const { detail } = usePreBookDetail(preBookId);
+  const { convertPreBook, isLoading: isConverting } = useConvertPreBook();
+  const [converting, setConverting] = useState(false);
+
+  const handleConvert = async () => {
+    setConverting(true);
+    const booking = await convertPreBook(preBookId, {});
+    setConverting(false);
+    if (booking) {
+      navigation.replace('BookingValidation', { bookingId: booking.id });
+    } else {
+      Alert.alert('Conversion failed', 'Could not convert pre-book to booking.');
+    }
+  };
 
   const customerName = detail?.customer_id === user?.id
     ? user?.fullName || user?.email || 'Customer'
@@ -78,11 +90,10 @@ const ConvertToBookingScreen = () => {
       <View style={styles.cta}>
         <Button
           title="Convert to Booking"
-          disabled
-          onPress={() => {}}
+          loading={converting || isConverting}
+          onPress={() => void handleConvert()}
           style={styles.ctaBtn}
         />
-        <Text style={styles.comingSoon}>Coming soon — backend conversion not available yet</Text>
         <Button
           title="Not yet — keep following up"
           variant="secondary"

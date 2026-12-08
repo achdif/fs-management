@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, spacing, fontSize } from '../../theme/tokens';
 
 interface TopBarProps {
@@ -11,10 +12,11 @@ interface TopBarProps {
 
 const TopBar = ({ title, onBack, right }: TopBarProps) => {
   const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
   const handleBack = onBack ?? (() => navigation.goBack());
 
   return (
-    <View style={styles.bar}>
+    <View style={[styles.bar, { paddingTop: insets.top }]}>
       <TouchableOpacity onPress={handleBack} style={styles.backBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
         <Text style={styles.backIcon}>‹</Text>
       </TouchableOpacity>
@@ -26,11 +28,11 @@ const TopBar = ({ title, onBack, right }: TopBarProps) => {
 
 const styles = StyleSheet.create({
   bar: {
-    height: 52,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.surface,
     paddingHorizontal: spacing.sm,
+    paddingBottom: spacing.xs,
     borderBottomWidth: 1,
     borderBottomColor: colors.borderLight,
   },

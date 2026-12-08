@@ -77,6 +77,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/health", get(health_check))
         .nest("/api/v1/auth", routes::auth::auth_routes())
         .merge(routes::flow1::flow1_routes())
+        .merge(routes::flow2::flow2_routes())
         .with_state(app_state)
         .layer(cors);
 

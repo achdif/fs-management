@@ -26,13 +26,6 @@ const HomeScreen = () => {
     {icon: '📋', title: 'Task assigned to you', time: '5 hours ago'},
   ];
 
-  const tabs = [
-    {icon: '🏠', label: 'Home', active: true},
-    {icon: '🔍', label: 'Search', active: false},
-    {icon: '📋', label: 'Tasks', active: false},
-    {icon: '👤', label: 'Profile', active: false},
-  ];
-
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -85,28 +78,6 @@ const HomeScreen = () => {
           </View>
         ))}
       </ScrollView>
-
-      <View style={styles.bottomNav}>
-        {tabs.map(tab => (
-          <TouchableOpacity
-            key={tab.label}
-            style={styles.navItem}
-            onPress={() => {
-              if (tab.label === 'Profile') {
-                navigation.navigate('ProfileSettings' as never);
-              }
-            }}>
-            <Text style={styles.navIcon}>{tab.icon}</Text>
-            <Text
-              style={[
-                styles.navLabel,
-                tab.active && styles.navLabelActive,
-              ]}>
-              {tab.label}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
     </View>
   );
 };
@@ -218,32 +189,6 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     color: '#666666',
     marginTop: 2,
-  },
-  bottomNav: {
-    height: 80,
-    backgroundColor: '#FFFFFF',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    borderTopWidth: 1,
-    borderTopColor: '#E6E6E6',
-  },
-  navItem: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-  },
-  navIcon: {
-    fontSize: 24,
-    marginBottom: 2,
-  },
-  navLabel: {
-    fontSize: 11,
-    fontWeight: '400',
-    color: '#666666',
-  },
-  navLabelActive: {
-    color: '#3B82F6',
   },
 });
 
