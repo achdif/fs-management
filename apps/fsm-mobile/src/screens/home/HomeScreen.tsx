@@ -7,11 +7,13 @@ import {
   ScrollView,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import type {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
 import {useAuthStore} from '@fs-management/auth';
 
 const HomeScreen = () => {
   const navigation = useNavigation<BottomTabNavigationProp<any>>();
+  const insets = useSafeAreaInsets();
   const user = useAuthStore(state => state.user);
 
   const actions = [
@@ -28,7 +30,7 @@ const HomeScreen = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
+      <View style={[styles.header, {paddingTop: insets.top}]}>
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>
             {(user?.fullName || user?.email || 'U')
@@ -88,11 +90,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#FAFAFF',
   },
   header: {
-    height: 80,
+    minHeight: 80,
     backgroundColor: '#3B82F6',
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 24,
+    paddingBottom: 12,
   },
   avatar: {
     width: 48,

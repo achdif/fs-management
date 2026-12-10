@@ -253,14 +253,18 @@ export function usePlan(bookingId: string) {
   const [error, setErrorState] = useState<string | null>(null);
 
   const fetchPlan = useCallback(async () => {
+    console.log('[usePlan] fetchPlan called with bookingId:', bookingId);
     setIsLoading(true);
     setErrorState(null);
     try {
       const api = getBookingApiClient();
+      console.log('[usePlan] calling api.getPlan...');
       const res = await api.getPlan(bookingId);
+      console.log('[usePlan] api.getPlan response:', res);
       setPlan(res.plan);
       return res.plan;
     } catch (err: any) {
+      console.log('[usePlan] api.getPlan error:', err);
       setErrorState(err instanceof Error ? err.message : 'Failed to load plan');
       return null;
     } finally {
@@ -269,6 +273,7 @@ export function usePlan(bookingId: string) {
   }, [bookingId]);
 
   useEffect(() => {
+    console.log('[usePlan] useEffect triggered, calling fetchPlan');
     void fetchPlan();
   }, [fetchPlan]);
 

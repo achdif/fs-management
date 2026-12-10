@@ -49,6 +49,8 @@ const OperationalPlanScreen = () => {
   const {bookingId} = route.params;
   const insets = useSafeAreaInsets();
 
+  console.log('[OperationalPlanScreen] bookingId:', bookingId);
+
   const {detail} = useBookingDetail(bookingId);
   const {plan, isLoading, upsertPlan} = usePlan(bookingId);
   const [drafts, setDrafts] = useState<DraftActivity[]>([]);
@@ -56,8 +58,12 @@ const OperationalPlanScreen = () => {
   const [saving, setSaving] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
+  console.log('[OperationalPlanScreen] plan:', plan, 'isLoading:', isLoading, 'loaded:', loaded);
+
   useEffect(() => {
+    console.log('[OperationalPlanScreen] useEffect - plan:', plan, 'loaded:', loaded);
     if (plan && !loaded) {
+      console.log('[OperationalPlanScreen] Setting drafts from plan, activities count:', plan.activities.length);
       setPlanNote(plan.note ?? '');
       setDrafts(
         plan.activities.map(a => ({
@@ -73,6 +79,7 @@ const OperationalPlanScreen = () => {
       );
       setLoaded(true);
     } else if (!plan && !loaded) {
+      console.log('[OperationalPlanScreen] No plan, setting loaded=true');
       setLoaded(true);
     }
   }, [plan, loaded]);

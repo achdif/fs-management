@@ -5,6 +5,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 import { useAuthStore } from '@fs-management/auth';
 import { usePreBookDetail, type FollowUpActivity } from '@fs-management/prebook';
+import { Rocket } from 'lucide-react-native';
 import { colors, radius, spacing, fontSize } from '../../theme/tokens';
 import TopBar from '../../components/ui/TopBar';
 import Avatar from '../../components/ui/Avatar';
@@ -69,6 +70,9 @@ const OpportunityDetailScreen = () => {
   const goSchedule = () => {
     navigation.navigate('ScheduleFollowUp', { preBookId });
   };
+  const goConvert = () => {
+    navigation.navigate('ConvertToBooking', { preBookId });
+  };
 
   return (
     <View style={styles.container}>
@@ -99,6 +103,24 @@ const OpportunityDetailScreen = () => {
             </View>
           </View>
         </View>
+
+        {/* Convert to booking banner */}
+        {detail.latest_follow_up_result === 'ready_to_book' && (
+          <View style={styles.convertCard}>
+            <View style={styles.convertRow}>
+              <View style={styles.convertIcon}>
+                <Rocket size={18} color={colors.success} />
+              </View>
+              <View style={styles.convertInfo}>
+                <Text style={styles.convertTitle}>Customer is ready to book</Text>
+                <Text style={styles.convertSub}>
+                  Follow-up terakhir: Ready to Book. Konversi opportunity ini menjadi booking untuk lanjut ke Flow 2.
+                </Text>
+              </View>
+            </View>
+            <Button title="Convert to Booking" onPress={goConvert} style={styles.convertBtn} />
+          </View>
+        )}
 
         {/* Next follow-up card */}
         <View style={styles.card}>
@@ -220,6 +242,45 @@ const styles = StyleSheet.create({
     fontSize: fontSize.small,
     fontWeight: '600',
     color: colors.textPrimary,
+  },
+  convertCard: {
+    backgroundColor: '#F0FDF4',
+    borderRadius: radius.card,
+    padding: spacing.lg,
+    marginBottom: spacing.md,
+    borderWidth: 1,
+    borderColor: '#BBF7D0',
+    gap: spacing.md,
+  },
+  convertRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  convertIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 999,
+    backgroundColor: colors.successBg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  convertInfo: {
+    flex: 1,
+  },
+  convertTitle: {
+    fontSize: fontSize.small,
+    fontWeight: '700',
+    color: colors.textPrimary,
+  },
+  convertSub: {
+    fontSize: fontSize.small,
+    color: colors.textSecondary,
+    marginTop: 2,
+    lineHeight: 17,
+  },
+  convertBtn: {
+    backgroundColor: colors.success,
   },
   nextHeader: {
     flexDirection: 'row',
